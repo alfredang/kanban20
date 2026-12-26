@@ -6,6 +6,8 @@ A single-file Kanban board for an IT PMO, built with vanilla HTML, CSS and JavaS
 
 > This is a training demo, not an official system of any bank. The sample tasks and names are fictitious. Enter fictitious data only.
 
+![The Kanban board: add-task form, filters, header summary and four columns of sample task cards](docs/screenshot.png)
+
 ## Features
 
 - Four columns: Backlog, In Progress, Blocked and Done
