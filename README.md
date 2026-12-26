@@ -1,12 +1,12 @@
 # kanban20
 
-A single-file Kanban board for an IT PMO, built with vanilla HTML, CSS and JavaScript.
+A single-file, retro-styled Kanban board and project dashboard for an IT PMO, built with vanilla HTML, CSS and JavaScript.
 
 **Live demo:** https://alfredang.github.io/kanban20/
 
 > This is a training demo, not an official system of any bank. The sample tasks and names are fictitious. Enter fictitious data only.
 
-![The Kanban board: add-task form, filters, header summary and four columns of sample task cards](docs/screenshot.png)
+![The retro-styled dashboard: mascot header, six large KPI boxes, Board, Timeline and Status tabs, the add-task form and four columns of sample task cards](docs/screenshot.png)
 
 ## Features
 
@@ -15,9 +15,12 @@ A single-file Kanban board for an IT PMO, built with vanilla HTML, CSS and JavaS
 - Move cards by drag and drop, or with the Move button using a mouse or keyboard
 - Delete cards, with an inline confirmation
 - Filter by project, assignee name and priority
-- Header summary of totals per status and overdue tasks, and an overdue badge on late cards
+- Large KPI boxes for the total, each status and overdue tasks, and an overdue badge on late cards
+- Timeline tab: task due dates per project against today, with a milestone list
+- Status tab: status donut chart, open tasks by priority and a health card for each project
+- Cute retro design with a mascot and animations, which are turned off when your system asks for reduced motion
 - Optional email notification for each new task, through [FormSubmit](https://formsubmit.co)
-- Labelled inputs, visible focus rings and a responsive layout
+- Keyboard-operable tabs, labelled inputs, visible focus rings and a responsive layout
 
 ## How to run
 

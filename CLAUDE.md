@@ -29,11 +29,11 @@ These are requirements from the project owner, not preferences:
 
 ## Architecture
 
-- `state` is the single source of truth (`tasks`, `filters`, `nextId`, and `ui` for the open move menu or delete confirmation). Mutate state, then call `renderBoard()`, which rebuilds all columns through `innerHTML` and also refreshes the header summary.
+- `state` is the single source of truth (`tasks`, `filters`, `nextId`, and `ui` for the open move menu or delete confirmation). Mutate state, then call `renderBoard()`, which rebuilds all columns through `innerHTML` and also refreshes the KPI boxes, the Timeline tab and the Status tab.
 - Every user-supplied string must pass through `escapeHtml()` before it reaches `innerHTML`.
 - Because a re-render destroys the focused element, board actions restore focus with `focusCardControl()`.
 - Board events (click, keydown, drag and drop) are delegated from `#board`. The add-task and filter forms sit outside the re-rendered area so that typing keeps focus.
-- Header summary counts cover all tasks; column badges count only the cards that pass the filters.
+- KPI boxes, Timeline and Status cover all tasks; column badges count only the cards that pass the filters.
 - Due dates are local `YYYY-MM-DD` strings and are compared as strings (`localDate()`, `isOverdue()`). `new Date("YYYY-MM-DD")` parses as UTC. Seed due dates are relative to today so some are always overdue.
 - Task submission is optimistic: the card is added before `notifyNewTask()` runs, and a failure only shows a warning toast.
 
