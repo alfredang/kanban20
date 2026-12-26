@@ -294,6 +294,23 @@ textarea { resize: vertical; min-height: 4.5rem; }
 .toast button { border: 0; background: none; font-size: 1.1rem; line-height: 1; }
 .confetti { position: fixed; z-index: 20; width: 10px; height: 10px; border: 2px solid var(--ink); pointer-events: none; }
 
+/* ========== Meeting reminder ========== */
+.reminder {
+  width: min(360px, calc(100vw - 2rem));
+  padding: var(--space-5);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: var(--pink);
+  color: var(--ink);
+  text-align: center;
+}
+.reminder::backdrop { background: rgb(43 27 74 / 0.55); }
+.reminder svg { width: 88px; height: 88px; }
+.reminder h2 { margin: var(--space-2) 0; font-family: var(--font-display); }
+.reminder p { margin: 0 0 var(--space-3); }
+.reminder .reminder-details { padding: var(--space-3); border: var(--border); border-radius: var(--radius); background: var(--paper); font-weight: 700; }
+
 footer { padding: var(--space-3) var(--space-5) var(--space-5); font-size: 0.8rem; color: var(--muted); }
 
 /* ========== Motion (only for people who have not asked to reduce it) ========== */
@@ -309,6 +326,7 @@ footer { padding: var(--space-3) var(--space-5) var(--space-5); font-size: 0.8re
   .card:hover { transform: translateY(-2px) rotate(-0.6deg); }
   .card.is-new { animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
   .toast { animation: rise 0.3s ease-out; }
+  .reminder[open] { animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
   .marker, .agenda li, .project { animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(var(--i) * 45ms); }
   .bar span { animation: grow 0.8s ease-out both; }
   .donut .slice { animation: sweep 0.9s ease-out both; }
@@ -461,6 +479,29 @@ footer { padding: var(--space-3) var(--space-5) var(--space-5); font-size: 0.8re
 <footer>Demo / training tool. Not an official system of any bank. Use fictitious data only.</footer>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
+
+<dialog class="reminder" id="meeting-reminder" aria-labelledby="reminder-title" aria-describedby="reminder-text">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <g stroke="#2b1b4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="12" y="18" width="76" height="70" rx="14" fill="#fffdf8"/>
+      <path d="M12 38V32q0-14 14-14h48q14 0 14 14v6z" fill="#ffe08a"/>
+      <path d="M32 10v16M68 10v16" fill="none"/>
+      <path d="M41 66q9 10 18 0" fill="none"/>
+    </g>
+    <circle cx="36" cy="55" r="4.5" fill="#2b1b4a"/>
+    <circle cx="64" cy="55" r="4.5" fill="#2b1b4a"/>
+    <circle cx="28" cy="67" r="4" fill="#ff8fb3"/>
+    <circle cx="72" cy="67" r="4" fill="#ff8fb3"/>
+  </svg>
+  <h2 id="reminder-title">IT Meeting!</h2>
+  <div id="reminder-text">
+    <p class="reminder-details">Wednesday, 30 December 2026<br>10:00 am · Room 888</p>
+    <p><span aria-hidden="true">❗</span> <strong>Attendance is mandatory.</strong></p>
+  </div>
+  <form method="dialog">
+    <button type="submit" class="btn btn-primary">Got it!</button>
+  </form>
+</dialog>
 
 <!--
   FormSubmit (formsubmit.co) needs a ONE-TIME ACTIVATION per email address:
@@ -1158,6 +1199,9 @@ function fillSelect(id, options, placeholder, defaultValue = "") {
   });
 }
 
+// How long a visitor is on the page before the meeting reminder opens.
+const REMINDER_DELAY_MS = 10000;
+
 function init() {
   fillSelect("f-project", PROJECTS, "Select a project…");
   fillSelect("f-category", CATEGORIES, "Select a category…");
@@ -1201,6 +1245,8 @@ function init() {
   // The seed cards were not added by the user, so do not animate the last one again.
   state.ui.popId = null;
   renderBoard();
+
+  setTimeout(() => document.getElementById("meeting-reminder").showModal(), REMINDER_DELAY_MS);
 }
 
 init();
