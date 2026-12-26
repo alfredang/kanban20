@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A demo/training Kanban board for a fictitious bank's internal IT PMO. The whole app is `index.html`: markup, one `<style>` block and one `<script>` block.
+A demo/training Kanban board for a fictitious bank's internal IT PMO. The app is `index.html` (markup, one `<style>` block, one `<script>` block) plus the chatbot in `.claude/hooks/`: `chatbot.js` (widget and offline retrieval over help articles and the live board) and `voice-greeting-hook.js` (speaks on the `chatbot:open` event). These are page scripts, not Claude Code hooks.
 
 ## Commands
 
@@ -20,7 +20,7 @@ Verify changes in a browser. When automating, stub `https://formsubmit.co/**` (e
 
 These are requirements from the project owner, not preferences:
 
-- Vanilla HTML, CSS and JavaScript only: no frameworks, npm, bundler or build step. Everything stays in `index.html`, which must run by double-clicking.
+- Vanilla HTML, CSS and JavaScript only: no frameworks, npm, bundler or build step. Everything stays in `index.html`, except the chatbot scripts in `.claude/hooks/`, which the Pages workflow must also copy. `index.html` must run by double-clicking.
 - No external resources (CDNs, web fonts, image files). The only network call is to FormSubmit.
 - No storage APIs of any kind (`localStorage`, `sessionStorage`, IndexedDB, cookies). A refresh resetting the board is intended, and the UI says so.
 - No native `alert()` or `confirm()`, and no `!important`.
