@@ -1,0 +1,9 @@
+.env*
+*.pem
+*.key
+*.log
+.claude/settings.local.json
+.playwright-mcp/
+node_modules/
+.DS_Store
+Thumbs.db
